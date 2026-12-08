@@ -69,15 +69,17 @@ fn main() {
         return;
     }
 
-    if args.contains(&"--simulate".to_string()) {
-        let mut seconds = 10.0;
-        for i in 0..args.len() {
-            if args[i] == "--simulate" && i + 1 < args.len() {
-                if let Ok(s) = args[i + 1].parse::<f64>() {
-                    seconds = s;
+    if let Some(index) = args.iter().position(|arg| arg == "--simulate") {
+        let seconds = match args.get(index + 1).filter(|arg| !arg.starts_with("--")) {
+            Some(value) => match value.parse::<f64>() {
+                Ok(seconds) if seconds.is_finite() && seconds > 0.0 => seconds,
+                _ => {
+                    eprintln!("--simulate requires a finite duration greater than zero");
+                    std::process::exit(2);
                 }
-            }
-        }
+            },
+            None => 10.0,
+        };
         run_simulation(seconds);
         return;
     }
