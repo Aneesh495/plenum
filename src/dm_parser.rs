@@ -63,6 +63,10 @@ impl DmParser {
             }
         }
 
+        if included_files.is_empty() {
+            return Err(format!("{} contains no DM source includes", dme_path.display()));
+        }
+
         for rel_file in included_files {
             let full_file_path = self.root_dir.join(&rel_file);
             let file_stat = self.parse_single_dm_file(&full_file_path, &mut stats.defines)?;
