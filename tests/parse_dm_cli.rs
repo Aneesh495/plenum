@@ -25,3 +25,13 @@ fn parse_dm_rejects_an_empty_project_and_accepts_a_source() {
     assert!(valid.status.success(), "{:?}", valid);
     assert!(String::from_utf8_lossy(&valid.stdout).contains("validated 1 .dm files"));
 }
+
+#[test]
+fn parse_dm_rejects_ignored_arguments() {
+    let output = Command::new(env!("CARGO_BIN_EXE_plenum"))
+        .args(["--parse-dm", "--unknown-option"])
+        .output()
+        .unwrap();
+    assert_eq!(output.status.code(), Some(2), "{output:?}");
+    assert!(String::from_utf8_lossy(&output.stderr).contains("--parse-dm takes no arguments"));
+}

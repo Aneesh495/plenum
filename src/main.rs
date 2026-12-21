@@ -44,13 +44,17 @@ fn main() {
         return;
     }
 
-    if args.contains(&"--test".to_string()) {
-        run_tests();
+    if args.iter().skip(1).any(|arg| arg == "--parse-dm") {
+        if args.len() != 2 {
+            eprintln!("--parse-dm takes no arguments");
+            std::process::exit(2);
+        }
+        run_dm_parser();
         return;
     }
 
-    if args.contains(&"--parse-dm".to_string()) {
-        run_dm_parser();
+    if args.contains(&"--test".to_string()) {
+        run_tests();
         return;
     }
 
